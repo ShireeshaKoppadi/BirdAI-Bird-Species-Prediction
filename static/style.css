@@ -1,0 +1,713 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f5f8f6;
+    --card: rgba(255, 255, 255, 0.92);
+    --text: #17251d;
+    --muted: #6d7b72;
+    --primary: #16865b;
+    --primary-dark: #0c6844;
+    --border: #dfe9e3;
+    --shadow: 0 20px 50px rgba(30, 70, 50, 0.10);
+}
+
+body.dark {
+    --bg: #101815;
+    --card: rgba(25, 36, 31, 0.96);
+    --text: #edf7f1;
+    --muted: #aab9b0;
+    --primary: #42c98b;
+    --primary-dark: #2aa66e;
+    --border: #30443a;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(44, 180, 120, 0.12),
+            transparent 30%
+        ),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: 0.3s ease;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    font-size: 30px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-text {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 40px;
+}
+
+.hero-badge,
+.result-badge {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(22, 134, 91, 0.10);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    margin-top: 20px;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.05;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   UPLOAD CARD
+========================================== */
+
+.upload-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.drop-zone {
+    min-height: 330px;
+    border: 2px dashed var(--border);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.drop-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(22, 134, 91, 0.06);
+}
+
+.upload-content {
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.upload-content h2 {
+    font-size: 24px;
+}
+
+.upload-content p {
+    margin: 10px 0 20px;
+    color: var(--muted);
+}
+
+.browse-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.browse-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.file-info {
+    display: block;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   PREVIEW
+========================================== */
+
+.preview-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+}
+
+.preview-container img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.preview-info span {
+    color: var(--muted);
+}
+
+.remove-btn {
+    border: none;
+    background: #ef5350;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   PREDICT BUTTON
+========================================== */
+
+.predict-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.predict-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(22, 134, 91, 0.25);
+}
+
+
+/* ==========================================
+   SPINNER
+========================================== */
+
+.spinner {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border: 3px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-right: 7px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   ERROR
+========================================== */
+
+.error-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #fff0f0;
+    border: 1px solid #ffcaca;
+    color: #b42318;
+    display: flex;
+    gap: 10px;
+}
+
+
+/* ==========================================
+   RESULTS
+========================================== */
+
+.result-section {
+    padding: 80px 0;
+}
+
+.result-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-heading h2 {
+    font-size: 38px;
+    margin: 15px 0 10px;
+}
+
+.result-heading p {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   MAIN RESULT
+========================================== */
+
+.main-result-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 35px;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.result-image-wrapper {
+    position: relative;
+}
+
+.result-image {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.image-label {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    padding: 9px 13px;
+    background: rgba(0,0,0,0.65);
+    color: white;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.result-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.prediction-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.result-content h3 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin-top: 10px;
+}
+
+.scientific-name {
+    color: var(--muted);
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   CONFIDENCE
+========================================== */
+
+.confidence-section {
+    margin-top: 35px;
+}
+
+.confidence-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.confidence-header strong {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.progress-bar {
+    height: 14px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #35b77a,
+        #16865b
+    );
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.confidence-level {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   SECTION CARD
+========================================== */
+
+.section-card {
+    margin-top: 25px;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-icon {
+    font-size: 30px;
+}
+
+.section-title h3 {
+    font-size: 22px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   TOP PREDICTIONS
+========================================== */
+
+.prediction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.prediction-item {
+    display: grid;
+    grid-template-columns: 45px 180px 1fr 70px;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(100, 150, 120, 0.07);
+}
+
+.rank {
+    font-size: 22px;
+}
+
+.mini-progress {
+    height: 8px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mini-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.prediction-percent {
+    text-align: right;
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   BIRD INFO
+========================================== */
+
+.description-box {
+    line-height: 1.8;
+    color: var(--muted);
+    padding: 18px;
+    background: rgba(100, 150, 120, 0.07);
+    border-radius: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.info-card {
+    display: flex;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.info-icon {
+    font-size: 28px;
+}
+
+.info-label {
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.info-card p {
+    margin-top: 8px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   AUDIO
+========================================== */
+
+.sound-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.audio-player {
+    width: 100%;
+}
+
+.audio-unavailable {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(100, 150, 120, 0.07);
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+.reset-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.reset-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.footer-logo {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+footer span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-text {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .main-result-card {
+        grid-template-columns: 1fr;
+    }
+
+    .result-image {
+        height: 300px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prediction-item {
+        grid-template-columns: 35px 1fr 65px;
+    }
+
+    .mini-progress {
+        grid-column: 2 / 3;
+    }
+
+    .prediction-percent {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .preview-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .upload-card,
+    .main-result-card,
+    .section-card {
+        padding: 18px;
+    }
+
+    .result-content h3 {
+        font-size: 36px;
+    }
+
+    .drop-zone {
+        min-height: 280px;
+    }
+
+}

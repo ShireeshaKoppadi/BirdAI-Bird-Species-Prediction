@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BirdAI - Bird Species Prediction</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <span class="logo-icon">🐦</span>
+
+            <span>BirdAI</span>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <span class="nav-text">
+                AI Bird Identification
+            </span>
+
+            <button
+                id="themeToggle"
+                class="theme-btn"
+                type="button"
+            >
+                🌙
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                ✨ AI POWERED BIRD IDENTIFICATION
+            </div>
+
+            <h1>
+                Discover the
+                <span>Bird</span>
+                Around You
+            </h1>
+
+            <p>
+                Upload a bird image and let our AI
+                identify its species instantly.
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             UPLOAD SECTION
+        ======================================= -->
+
+        <section class="upload-card">
+
+            <form
+                action="/predict"
+                method="POST"
+                enctype="multipart/form-data"
+                id="predictionForm"
+            >
+
+                <div
+                    class="drop-zone"
+                    id="dropZone"
+                >
+
+                    <div
+                        id="uploadContent"
+                        class="upload-content"
+                    >
+
+                        <div class="upload-icon">
+                            📷
+                        </div>
+
+                        <h2>
+                            Drop your bird image here
+                        </h2>
+
+                        <p>
+                            or click below to browse
+                        </p>
+
+                        <label
+                            for="bird_image"
+                            class="browse-btn"
+                        >
+                            Choose Bird Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="bird_image"
+                            name="bird_image"
+                            accept="image/png,image/jpeg,image/jpg"
+                            hidden
+                            required
+                        >
+
+                        <span class="file-info">
+                            JPG, JPEG or PNG
+                        </span>
+
+                    </div>
+
+
+                    <!-- IMAGE PREVIEW -->
+
+                    <div
+                        id="previewContainer"
+                        class="preview-container hidden"
+                    >
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Selected bird"
+                        >
+
+                        <div class="preview-info">
+
+                            <strong id="fileName">
+                                Bird image
+                            </strong>
+
+                            <span>
+                                Ready for AI analysis
+                            </span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="remove-btn"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     PREDICT BUTTON
+                =================================== -->
+
+                <button
+                    type="submit"
+                    class="predict-btn"
+                    id="predictBtn"
+                >
+
+                    <span id="buttonText">
+                        🔍 Identify Bird
+                    </span>
+
+                    <span
+                        id="loadingText"
+                        class="hidden"
+                    >
+                        <span class="spinner"></span>
+                        Analyzing Image...
+                    </span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==========================================
+             ERROR
+        =========================================== -->
+
+        {% if error %}
+
+        <div class="error-box">
+
+            ⚠️
+
+            <span>
+                {{ error }}
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             PREDICTION RESULT
+        =========================================== -->
+
+        {% if prediction %}
+
+        <section class="result-section">
+
+            <div class="result-heading">
+
+                <div class="result-badge">
+                    ✓ AI ANALYSIS COMPLETE
+                </div>
+
+                <h2>
+                    Prediction Result
+                </h2>
+
+                <p>
+                    Our AI analyzed your image and
+                    identified the following species.
+                </p>
+
+            </div>
+
+
+            <!-- MAIN RESULT -->
+
+            <div class="main-result-card">
+
+
+                <!-- IMAGE -->
+
+                <div class="result-image-wrapper">
+
+                    <img
+                        src="{{ image_path }}"
+                        alt="{{ prediction }}"
+                        class="result-image"
+                    >
+
+                    <div class="image-label">
+                        🐦 Analyzed Image
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="result-content">
+
+                    <span class="prediction-label">
+                        PREDICTED SPECIES
+                    </span>
+
+                    <h3>
+                        {{ prediction }}
+                    </h3>
+
+                    <p class="scientific-name">
+                        {{ scientific_name }}
+                    </p>
+
+
+                    <!-- CONFIDENCE -->
+
+                    <div class="confidence-section">
+
+                        <div class="confidence-header">
+
+                            <span>
+                                AI Confidence
+                            </span>
+
+                            <strong>
+                                {{ confidence }}%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="width: {{ confidence }}%;"
+                            ></div>
+
+                        </div>
+
+                        <span class="confidence-level">
+                            {{ confidence_level }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 TOP 3 PREDICTIONS
+            ======================================= -->
+
+            {% if top_predictions %}
+
+            <div class="section-card">
+
+                <div class="section-title">
+
+                    <span class="section-icon">
+                        🏆
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Top Predictions
+                        </h3>
+
+                        <p>
+                            AI probability ranking
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prediction-list">
+
+                    {% for item in top_predictions %}
+
+                    <div class="prediction-item">
+
+                        <div class="rank">
+
+                            {% if loop.index == 1 %}
+                                🥇
+                            {% elif loop.index == 2 %}
+                                🥈
+                            {% else %}
+                                🥉
+                            {% endif %}
+
+                        </div>
+
+                        <div class="prediction-name">
+
+                            <strong>
+                                {{ item.name }}
+                            </strong>
+
+                        </div>
+
+                        <div class="mini-progress">
+
+                            <div
+                                class="mini-progress-fill"
+                                style="width: {{ item.confidence }}%;"
+                            ></div>
+
+                        </div>
+
+                        <strong class="prediction-percent">
+                            {{ item.confidence }}%
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ======================================
+                 BIRD INFORMATION
+            ======================================= -->
+
+            <div class="section-card">
+
+                <div class="section-title">
+
+                    <span class="section-icon">
+                        📖
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            About This Bird
+                        </h3>
+
+                        <p>
+                            Learn more about the species
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="description-box">
+
+                    {{ description }}
+
+                </div>
+
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+
+                        <span class="info-icon">
+                            🌿
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Habitat
+                            </span>
+
+                            <p>
+                                {{ habitat }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span class="info-icon">
+                            🍴
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Food
+                            </span>
+
+                            <p>
+                                {{ food }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 SOUND
+            ======================================= -->
+
+            <div class="section-card sound-card">
+
+                <div class="section-title">
+
+                    <span class="section-icon">
+                        🔊
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Bird Sound
+                        </h3>
+
+                        <p>
+                            Listen to the bird call
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="sound-description">
+                    {{ sound }}
+                </p>
+
+
+                {% if audio_path %}
+
+                <audio
+                    controls
+                    class="audio-player"
+                >
+
+                    <source
+                        src="{{ audio_path }}"
+                    >
+
+                    Your browser does not support audio.
+
+                </audio>
+
+                {% else %}
+
+                <div class="audio-unavailable">
+
+                    🔇 Bird audio is not available
+                    for this species yet.
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ======================================
+                 TRY AGAIN
+            ======================================= -->
+
+            <button
+                type="button"
+                class="reset-btn"
+                onclick="resetPrediction()"
+            >
+
+                ↻ Identify Another Bird
+
+            </button>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🐦 BirdAI
+        </div>
+
+        <p>
+            AI & Machine Learning Project
+        </p>
+
+        <span>
+            Built with Python • TensorFlow • Flask
+        </span>
+
+    </footer>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>
